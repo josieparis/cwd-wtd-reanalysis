@@ -1,10 +1,12 @@
+[![DOI](https://zenodo.org/badge/github/1403645275.svg)](https://doi.org/10.5281/zenodo.24848507)
+
 #### GitHub repo containing scripts pertaining to the article:
 
 ## Confounding of relatedness and exposure invalidates current polygenic genomic predictions for chronic wasting disease in white-tailed deer
 
 #### Josephine R Paris, Aaron Westmoreland, Marty Kardos, W. Chris Funk, Jennifer L Malmberg
 
-Archived under the Zenodo DOI: xxx
+Archived under the Zenodo DOI: [10.5281/zenodo.24848508](https://doi.org/10.5281/zenodo.24848508)
 
 ----------------------------------------------------------
 
