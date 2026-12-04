@@ -51,7 +51,8 @@ GCTA and LDAK (used by GxEMM) were run on a Linux cluster. GxEMM is from https:/
 | Supplementary Tables 1-4 | `build_supp_tables.R` |
 | Supplementary Fig 1 | `figS1_concordance_compute.py`, `fig_s1_concordance.R` |
 | Supplementary Fig 2, Supplementary Table 3 | `fig2_calibration.R`, `make_fig2_data.py`, `reanalysis/scripts/04_gwas_lambda.py` |
-| Table S1 recount, threshold counts | `reanalysis/scripts/13_threshold_counts.py` |
+| Recount of the 2020 study's Table S1 (and `reanalysis/00_data/tableS1_hits.tsv`, used by `05_attenuation_qq.py` and `07_mlma_loco.py`) | `reanalysis/scripts/14_tableS1_recount.py` |
+| Associated SNPs at P < 5×10⁻⁵ per model | `reanalysis/scripts/13_threshold_counts.py` |
 | Tissue score as a covariate | `tissue_score_covariate.R` |
 | Within-farm attenuation | `within_farm_attenuation.R` |
 | Winner's curse, PRNP effect size | `reanalysis/scripts/06_winners_curse.py` |

@@ -19,7 +19,7 @@ GEMMA=gemma
 $GEMMA -bfile deer_bin -k gemma_grm.txt -lmm 4 -o gemma_bin
 $GEMMA -bfile deer_scr -k gemma_grm.txt -lmm 4 -o gemma_scr
 
-## the authors' five Table S1 models (Table S1 recount, tissue score analysis, Supplementary Fig 2d)
+## the authors' five Table S1 models (Table S1 recount in 14_tableS1_recount.py, tissue score analysis, Supplementary Fig 2d)
 $GEMMA -bfile deer_wX_bin -k gemma_grm.txt                     -lmm 4 -o gwaa_bin_nocov
 $GEMMA -bfile deer_wX_bin -k gemma_grm.txt -c covar_base.txt   -lmm 4 -o gwaa_bin_cov
 $GEMMA -bfile deer_wX_bin -k gemma_grm.txt -c covar_score.txt  -lmm 4 -o gwaa_bin_covscore
