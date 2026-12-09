@@ -63,5 +63,6 @@ for (kk in unique(dl$key[dl$tied])) {
 
 ## save
 ggsave("Figures/fig3_prnp_vs_gebv.png", p, width=9.5, height=6.2, dpi=170, bg="white", device=ragg::agg_png)
+ggsave("Figures/fig3_prnp_vs_gebv.pdf", p, width=9.5, height=6.2, bg="white", device=cairo_pdf)
 cat(sprintf("means: PRNP=%.2f GEBV=%.2f remainder=%.2f  (PRNP higher than GEBV in %d/13 farms)\nsaved fig3_prnp_vs_gebv.png\n",
     mP, mG, mR, sum(d$auc_PRNP > d$auc_GEBVfull)))

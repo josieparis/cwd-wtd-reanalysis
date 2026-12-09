@@ -90,6 +90,7 @@ pb <- ggplot(dB, aes(K, h2L)) +
 ## assemble and save
 fig <- pa | pb
 ggsave("Figures/fig4_heritability.png", fig, width=12.5, height=5.6, dpi=170, bg="white", device=ragg::agg_png)
+ggsave("Figures/fig4_heritability.pdf", fig, width=12.5, height=5.6, bg="white", device=cairo_pdf)
 cat(sprintf("GxEMM/LDAK observed: region %.3f (SE %.3f) | farm %.3f (SE %.3f)\n", gR[1], gR[2], gF[1], gF[2]))
 cat(sprintf("P(sample)=%.3f h2obs=%.3f | anchors %s | K=.34->%.2f .49->%.2f | crosses 1 at K=%.3f\n",
     P, h2o, paste(anchor$lab, collapse="/"), liabf(0.34), liabf(0.49), Kx))

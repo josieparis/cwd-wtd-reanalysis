@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 ## GEMMA input files for the 2022 cohort (BIMBAM genotypes, phenotype, covariates) from the genotype file on stdin
 ## GEMMA makes its own centred GRM (-gk), a check on the rrBLUP/GCTA h2 that use the VanRaden GRM
-## writes reanalysis2022/cluster_h2/gemma/{geno.bimbam, pheno.txt, covar_intercept.txt, covar_region.txt, covar_farm.txt}
+## writes reanalysis2022/cluster_h2/gemma/{geno.bimbam, pheno*.txt, covar_*.txt}
 import sys, csv, os
 import numpy as np
 
@@ -50,20 +50,33 @@ with open(f"{OUT}/pheno.txt", "w") as fp:
     for b in bins:
         fp.write((b if b in ("0", "1") else "NA") + "\n")
 
-## covariates: intercept only; + sex, age and region; + sex, age and farm
+## covariates: intercept only; + sex, age and region; + sex, age and farm (farms with >= 10 deer)
+## missing sex/age get a placeholder in the covar files (those deer are NA in pheno_region/pheno_farm)
+known = [b in ("0", "1") for b in bins]
 regset = ["East", "Midwest", "South"]                    # East = reference level
-farms  = sorted({md[i]["Region_Farm"] for i in ids if i in md and md[i]["Region_Farm"]})
-sx = lambda s: s if s in ("0", "1") else "NA"
-with open(f"{OUT}/covar_intercept.txt", "w") as c0, \
-     open(f"{OUT}/covar_region.txt", "w") as cr, \
-     open(f"{OUT}/covar_farm.txt", "w") as cf:
+farm_n = {}
+for k, i in enumerate(ids):
+    fm = md.get(i, {}).get("Region_Farm", "")
+    if known[k] and fm: farm_n[fm] = farm_n.get(fm, 0) + 1
+big = sorted(f for f, c in farm_n.items() if c >= 10)    # 16 farms
+getage = lambda i: md.get(i, {}).get("Age_OG", "")
+mage = float(np.mean([float(getage(i)) for i in ids if getage(i) not in ("", "NA")]))
+with open(f"{OUT}/covar_intercept.txt", "w") as c0, open(f"{OUT}/covar_region.txt", "w") as cr, \
+     open(f"{OUT}/covar_farm.txt", "w") as cf, open(f"{OUT}/pheno_region.txt", "w") as pr, \
+     open(f"{OUT}/pheno_farm.txt", "w") as pf, open(f"{OUT}/pheno_grm.txt", "w") as pg:
     for k, i in enumerate(ids):
-        age = md.get(i, {}).get("Age_OG", "NA"); fm = md.get(i, {}).get("Region_Farm", "")
+        fm = md.get(i, {}).get("Region_Farm", ""); a = getage(i)
+        has_sex = sexes[k] in ("0", "1"); has_age = a not in ("", "NA")
+        sx = sexes[k] if has_sex else "0"; ag = float(a) if has_age else mage
         c0.write("1\n")
         rd = "\t".join("1" if regs[k] == r else "0" for r in regset[1:])
-        cr.write(f"1\t{sx(sexes[k])}\t{age}\t{rd}\n")
-        fd = "\t".join("1" if fm == ff else "0" for ff in farms[1:])
-        cf.write(f"1\t{sx(sexes[k])}\t{age}\t{fd}\n")
+        cr.write(f"1\t{sx}\t{ag:.2f}\t{rd}\n")
+        fd = "\t".join("1" if fm == ff else "0" for ff in big[1:])
+        cf.write(f"1\t{sx}\t{ag:.2f}\t{fd}\n")
+        ok = known[k] and has_sex and has_age
+        pr.write((bins[k] if ok and regs[k] else "NA") + "\n")
+        pf.write((bins[k] if ok and fm in big else "NA") + "\n")
+        pg.write((bins[k] if known[k] else "0") + "\n")   # for the GRM
 
-print(f"[prep] wrote geno.bimbam ({M} SNPs), pheno.txt, 3 covar files "
-      f"(region: 2 dummies; farm: {len(farms)-1} dummies for {len(farms)} farms)", file=sys.stderr)
+print(f"[prep] wrote geno.bimbam ({M} SNPs), 4 pheno files and 3 covar files "
+      f"(region: 2 dummies; farm: {len(big)-1} dummies for {len(big)} farms)", file=sys.stderr)

@@ -9,6 +9,7 @@ library(ggrepel)
 
 ## working dir
 setwd("<dir>/Seabury_data")
+dir.create("Figures", showWarnings = FALSE)
 
 ## colours, helpers and theme (region "East" is shown as Northeast)
 regcol  <- c(Northeast="#8E6BB1", Midwest="#F2A03E", South="#1CA089")
@@ -155,5 +156,6 @@ pc <- ggplot(ag, aes(farm, prev, fill=region)) +
 fig <- (pa20 | pa22) / (pd20 | pd22) / (pb20 | pb22) / pc +
   plot_layout(heights=c(1, 0.34, 0.92, 1.15))
 ggsave("Figures/fig1_structure.png", fig, width=12.5, height=16.5, dpi=170, bg="white", device=ragg::agg_png)
+ggsave("Figures/fig1_structure.pdf", fig, width=12.5, height=16.5, bg="white", device=cairo_pdf)
 cat(sprintf("2020 PC1=%.1f%% fd=%d cr=%.0f%% | 2022 PC1=%.1f%% fd=%d cr=%.0f%% | saved fig1_structure.png\n",
             v20[1], fd20, cr20, v22[1], fd22, cr22))

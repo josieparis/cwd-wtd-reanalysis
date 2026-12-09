@@ -4,6 +4,8 @@
 library(ggplot2)
 library(scales)
 
+dir.create("Figures", showWarnings = FALSE)
+
 ## colours
 REGCOL  <- c(Northeast="#8E6BB1", Midwest="#F2A03E", South="#1CA089")          # regions
 REGFILL <- setNames(scales::alpha(REGCOL, 0.8), names(REGCOL))

@@ -6,7 +6,7 @@
 
 #### Josephine R Paris, Aaron Westmoreland, Marty Kardos, W. Chris Funk, Jennifer L Malmberg
 
-Archived under the Zenodo DOI: [10.5281/zenodo.24848508](https://doi.org/10.5281/zenodo.24848508)
+Archived under the Zenodo DOI: [10.5281/zenodo.24848507](https://doi.org/10.5281/zenodo.24848507)
 
 ----------------------------------------------------------
 
@@ -19,7 +19,9 @@ We re-analysed the data from two studies of chronic wasting disease (CWD) in far
 
 781 of the 807 deer from 2020 are also in the 2022 dataset.
 
-Download both Dryad deposits into the main project folder (`Seabury_data`). The R scripts set the working directory at the top (`setwd("<dir>/Seabury_data")`), the shell scripts use `MASTER=<dir>/Seabury_data`, and the python scripts are run from the main project folder.
+Download both Dryad deposits into the main project folder (`Seabury_data`). Keep the zips and unzip each into a folder of the same name (and `Supplemental_Seabury.zip` inside the 2020 one). The R scripts set the working directory at the top (`setwd("<dir>/Seabury_data")`), the shell scripts use `MASTER=<dir>/Seabury_data`, and the python scripts are run from the main project folder.
+
+Rough run order: the data set-up scripts first (`00_build_dataset.py`, `00b_plink_2020.sh`, `build_grm_807.py`, `prep_metadata_2022.py`, `build_grm_1170.py`, `plink_2022.sh`), then the inputs for the cluster runs and the cluster runs, then the analysis scripts, and the `build_table*.R` and `fig*.R` scripts last.
 
 ### Folders
 

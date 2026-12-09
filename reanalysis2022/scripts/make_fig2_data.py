@@ -5,9 +5,8 @@
 import numpy as np, pandas as pd
 from scipy import stats
 
-## run from the main project folder; WORK has the PLINK --recode A files deer2022.raw and deer_auto.raw
+## run from the main project folder
 BASE = "."
-WORK = "work"
 CHI2_MED = stats.chi2.ppf(0.5, 1)
 
 ## genomic control lambda
@@ -36,7 +35,7 @@ def scan(y, Z, C):
 
 ## 2022: naive and 10-PC scans
 print("[2022] loading genotypes ...", flush=True)
-iid, mk, Z = load_raw(f"{WORK}/deer2022.raw")
+iid, mk, Z = load_raw(f"{BASE}/reanalysis2022/work/deer2022.raw")
 cov = pd.read_csv(f"{BASE}/reanalysis2022/data/cov_1170.csv").set_index("CMSID")
 pe = pd.read_csv(f"{BASE}/reanalysis2022/01_structure/pca2022.eigenvec", sep=r"\s+", header=None)
 pe = pe.set_index(1)[list(range(2, 12))]; pe.columns = [f"PC{i}" for i in range(1, 11)]
@@ -60,7 +59,7 @@ print(f"[2022] PRNP p: naive={prnp.p_naive:.2e} pc={prnp.p_pc:.2e} grm={prnp.p_g
 
 ## 2020 collider scan: binary ~ sex + age + region, without and with the CWD score
 print("[2020] loading genotypes ...", flush=True)
-iid20, mk20, Z20 = load_raw(f"{WORK}/deer_auto.raw")
+iid20, mk20, Z20 = load_raw(f"{BASE}/reanalysis/work/deer_auto.raw")
 sm = pd.read_csv(f"{BASE}/reanalysis/00_data/samples.tsv", sep="\t", dtype={"clean_id": str}).set_index("clean_id").loc[iid20]
 bim = pd.read_csv(f"{BASE}/reanalysis/00_data/deer.bim", sep="\t", header=None,
                   names=["chr", "marker", "cm", "pos", "a1", "a2"]).set_index("marker")

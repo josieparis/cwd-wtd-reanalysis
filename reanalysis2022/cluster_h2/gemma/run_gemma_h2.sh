@@ -5,7 +5,7 @@
 ## run inside the gemma folder: GEMMA=/path/to/gemma bash run_gemma_h2.sh (or module load gemma)
 
 ## inputs
-## geno.bimbam.gz: 120,020 autosomal SNPs x 1171 deer, BIMBAM mean genotypes
+## geno.bimbam: 120,020 autosomal SNPs x 1171 deer, BIMBAM mean genotypes
 ## pheno.txt: binary CWD (1170 phenotyped), pheno_region.txt: complete cases (n = 1166),
 ## pheno_farm.txt: complete cases on farms with >= 10 deer (n = 1151), pheno_grm.txt: all 1171 (dummy, for the GRM)
 ## covar_intercept.txt / covar_region.txt / covar_farm.txt (first column = intercept)
@@ -13,7 +13,7 @@
 
 set -e
 GEMMA=${GEMMA:-gemma}
-gunzip -kf geno.bimbam.gz
+[ -f geno.bimbam.gz ] && gunzip -kf geno.bimbam.gz
 
 ## GEMMA centred relatedness matrix (all 1171 deer)
 $GEMMA -g geno.bimbam -p pheno_grm.txt -gk 1 -o grm2022        # writes output/grm2022.cXX.txt

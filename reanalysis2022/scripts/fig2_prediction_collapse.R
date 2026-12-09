@@ -88,4 +88,5 @@ pd <- ggplot(ld, aes(metric, value, fill=series, color=series)) +
 fig <- ((pa | pb) + plot_layout(widths=c(0.95, 1.15))) / pc / pd + plot_layout(heights=c(1.05, 0.85, 0.85))
 ggsave("Figures/fig2_prediction_collapse.png", fig, width=12.5, height=14.5, dpi=170, bg="white",
        device=ragg::agg_png)
+ggsave("Figures/fig2_prediction_collapse.pdf", fig, width=12.5, height=14.5, bg="white", device=cairo_pdf)
 cat("saved fig2_prediction_collapse.png\n")

@@ -57,7 +57,8 @@ build_one("reanalysis2022/01_structure/grm2022", "reanalysis2022/data/cov_1170.c
 build_one("reanalysis/01_structure/grm",          "reanalysis/01_structure/cov_807.csv",
           "reanalysis/01_structure/K_807.bin",       807, align = "position")
 
-## copy the 2020 inputs into cluster_gxemm_2020 (run_gxemm_2020.R reads them from there)
+## copy the inputs into the GxEMM folders
+file.copy("reanalysis2022/data/cov_1170.csv", "reanalysis2022/cluster_gxemm/cov_1170.csv", overwrite = TRUE)
 file.copy("reanalysis/01_structure/K_807.bin",  "reanalysis2022/cluster_gxemm_2020/K_807.bin",  overwrite = TRUE)
 file.copy("reanalysis/01_structure/cov_807.csv", "reanalysis2022/cluster_gxemm_2020/cov_807.csv", overwrite = TRUE)
-cat("\nstaged K_807.bin + cov_807.csv into cluster_gxemm_2020/\nDone.\n")
+cat("\nstaged cov_1170.csv into cluster_gxemm/ and K_807.bin + cov_807.csv into cluster_gxemm_2020/\nDone.\n")

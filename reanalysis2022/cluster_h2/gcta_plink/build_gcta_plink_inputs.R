@@ -1,6 +1,7 @@
 # Build the GCTA inputs for the 2022 heritability runs on the PLINK 1.9 --make-rel GRM (1,171 deer, 119,962 SNPs)
 # each model uses the original paper's complete-case sample: 1,170 (no covariates), 1,166 (+ sex/age/region)
 # and 1,151 (+ sex/age/farm, farms with >= 10 deer, same deer as GEMMA pheno_farm); writes into cluster_h2/gcta_plink
+# also writes pheno_bin.txt and the plink files for mlma_results
 
 library(dplyr)
 
@@ -8,7 +9,6 @@ library(dplyr)
 setwd("<dir>/Seabury_data")
 
 OUT <- "reanalysis2022/cluster_h2/gcta_plink"
-OLD <- "reanalysis2022/cluster_h2/gcta"
 NSNP <- 119962
 
 ## GRM: PLINK square .rel to GCTA binary (lower triangle with diagonal, row-wise, float32)
@@ -20,9 +20,18 @@ con <- file(file.path(OUT, "deer2022p.grm.bin"), "wb");   writeBin(lt, con, size
 con <- file(file.path(OUT, "deer2022p.grm.N.bin"), "wb"); writeBin(rep(NSNP, length(lt)), con, size = 4); close(con)
 write.table(ids, file.path(OUT, "deer2022p.grm.id"), quote = FALSE, row.names = FALSE, col.names = FALSE, sep = "\t")
 
-## phenotype and covariates (copied from the earlier run in cluster_h2/gcta)
-for (f in c("pheno.txt", "covar_region.txt", "qcovar_age.txt"))
-  file.copy(file.path(OLD, f), file.path(OUT, f), overwrite = TRUE)
+## phenotype and covariates
+cc <- read.csv("reanalysis2022/data/cov_1170.csv", colClasses = "character")
+na <- function(x) if_else(x %in% c("", "?"), "NA", x)
+w  <- function(d, f) write.table(d, f, quote = FALSE, row.names = FALSE, col.names = FALSE, sep = "\t")
+w(cc %>% transmute(FID = CMSID, IID = CMSID, na(binary)),          file.path(OUT, "pheno.txt"))
+w(cc %>% transmute(FID = CMSID, IID = CMSID, na(sex), region),     file.path(OUT, "covar_region.txt"))
+w(cc %>% transmute(FID = CMSID, IID = CMSID, na(age)),             file.path(OUT, "qcovar_age.txt"))
+
+## for the association runs in mlma_results
+file.copy(file.path(OUT, "pheno.txt"), "reanalysis2022/mlma_results/pheno_bin.txt", overwrite = TRUE)
+for (e in c("bed", "bim", "fam"))
+  file.copy(paste0("reanalysis2022/work/deer2022.", e), paste0("reanalysis2022/mlma_results/deer2022.", e), overwrite = TRUE)
 
 ## farm model: complete sex and age, farms with >= 10 deer of known CWD status
 cov <- read.csv("reanalysis2022/data/cov_1170.csv", stringsAsFactors = FALSE) %>%

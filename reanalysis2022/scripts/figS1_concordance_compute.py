@@ -1,9 +1,9 @@
 ## genotype concordance (IBS allele sharing) between every 2020 deer and every 2022 deer on shared markers,
 ## and how many 2020 deer have a 2022 match >= 0.90 (data for Supplementary Fig 1)
-## run from the main project folder; writes hist_pairwise.csv, max_per_animal.csv and summary.txt to SCR
+## run from the main project folder; writes to reanalysis2022/data
 import numpy as np, zipfile, io, time
 t0=time.time()
-RAW=f"{__import__('os').environ['SCR']}/geno2020.raw"   # SCR is the folder with the plink .raw file
+RAW="reanalysis2022/work/geno2020.raw"   # from plink_2022.sh
 ZIP="doi_10_5061_dryad_wh70rxwnt__v20220622.zip"
 MEMBER="1170_WTD_GWAAs_IncludingGxE.tsv"
 
@@ -78,11 +78,11 @@ print("per-animal max around the gap (sorted[20:34]):", np.round(sm[20:34],3))
 ## write figure data
 edges=np.arange(0.40,1.0001,0.005)
 h,_=np.histogram(flat,bins=edges); mids=(edges[:-1]+edges[1:])/2
-np.savetxt(f"{__import__('os').environ['SCR']}/hist_pairwise.csv",
+np.savetxt("reanalysis2022/data/figS1_hist_pairwise.csv",
            np.c_[mids,h], delimiter=",", header="mid,count", comments="", fmt=["%.4f","%d"])
-np.savetxt(f"{__import__('os').environ['SCR']}/max_per_animal.csv",
+np.savetxt("reanalysis2022/data/figS1_max_per_animal.csv",
            mx, delimiter=",", header="maxconc", comments="", fmt="%.5f")
-with open(f"{__import__('os').environ['SCR']}/summary.txt","w") as o:
+with open("reanalysis2022/data/figS1_summary.txt","w") as o:
     o.write(f"markers_used={K}\nnmatch_ge_0.90={nmatch}\npct={100*nmatch/807:.1f}\n"
             f"median_match={np.median(flat[flat>=THR]):.3f}\nmedian_other={np.median(flat[flat<THR]):.3f}\n"
             f"npairs={flat.size}\n")
